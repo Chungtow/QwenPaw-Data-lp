@@ -54,7 +54,9 @@ dependencies = [
   "pymysql>=1.1,<2.0",
   "jaydebeapi>=1.2,<2.0",
   "pyodps>=0.13,<1.0",
-  "dbt-core>=1.11,<2.0",
+  # Pin to 1.11.x: 1.12 depends on dbt-core-experimental-parser, whose PEP 517
+  # build backend fetches a wheel from GitHub Releases (unreachable in restricted CI).
+  "dbt-core>=1.11,<1.12",
   "dbt-duckdb>=1.10,<2.0",
   # --- 文档解析 ---
   "python-docx>=1.2,<2.0",
